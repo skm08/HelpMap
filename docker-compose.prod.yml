@@ -1,0 +1,30 @@
+services:
+  backend:
+    volumes: !override []
+    ports: !override []
+    environment:
+      DJANGO_DEBUG: "0"
+      SECURE_SSL_REDIRECT: "1"
+      SESSION_COOKIE_SECURE: "1"
+      CSRF_COOKIE_SECURE: "1"
+  frontend:
+    restart: unless-stopped
+    ports: []
+  db:
+    restart: unless-stopped
+  cache:
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      HELPMAP_DOMAIN: ${HELPMAP_DOMAIN:?Set HELPMAP_DOMAIN in .env}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend]
+volumes:
+  caddy_data:
+  caddy_config:

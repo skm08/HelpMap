@@ -1,0 +1,3 @@
+from django.urls import path
+from . import views
+urlpatterns = [path("districts/", views.DistrictList.as_view()), path("categories/", views.CategoryList.as_view()), path("requests/", views.RequestList.as_view()), path("map/requests/", views.RequestList.as_view()), path("requests/<uuid:public_id>/", views.RequestDetail.as_view()), path("requests/<uuid:public_id>/comments/", views.CommentList.as_view()), path("requests/<uuid:public_id>/offers/", views.OfferCreate.as_view()), path("requests/<uuid:public_id>/offers/summary/", views.offer_summary), path("requests/<uuid:public_id>/manage/", views.manage_request), path("reports/", views.ReportCreate.as_view()), path("stats/public/", views.public_stats)]
